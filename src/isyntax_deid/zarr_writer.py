@@ -41,6 +41,7 @@ _imagecodecs_numcodecs.register_codecs()
 from imagecodecs.numcodecs import Jpegxl  # noqa: E402 — must come after register
 from isyntax_deid.metadata.schemas import MapFileEntry
 
+zarr.config.set({"codec_pipeline.path": "zarrs.ZarrsCodecPipeline"})
 ZARR_SCHEMA_VERSION = "2.0"
 FILL_VALUE: int = 255
 _MP_START_METHOD = "spawn"
