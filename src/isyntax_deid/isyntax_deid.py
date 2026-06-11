@@ -84,8 +84,8 @@ class ISyntaxDeID:
 					vis = visualise_tile_coordinates(
 						coords, thumbnail, thumbnail_mpp, metadata["mpp_x"], is_tissue=status,
 					)
-					vis.save(slide_output_dir / f"{slide_id}_tissue_coordinates.png")
-					thumbnail.save(slide_output_dir / f"{slide_id}_thumbnail.png")
+					vis.save(slide_output_dir / f"{slide_id}_tissue_coordinates.png", compress_level=1)
+					thumbnail.save(slide_output_dir / f"{slide_id}_thumbnail.png", compress_level=1)
 
 			with self._stage("zarr_write"):
 				zarr_path = zarr_writer.write_slide_zarr(
